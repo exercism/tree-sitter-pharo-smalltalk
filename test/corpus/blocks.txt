@@ -1,0 +1,162 @@
+================================================================================
+Blocks with parameters and temporaries
+================================================================================
+
+Raindrops >> convertNumber: aNumber [
+
+	^ String
+		streamContents: [ :stream |
+			{(3 -> 'Pling'). (5 -> 'Plang'). (7 -> 'Plong')}
+				do: [ :factor |
+					aNumber \\ factor key = 0
+						ifTrue: [ stream nextPutAll: factor value ] ].
+
+			stream isEmpty
+				ifTrue: [ stream print: aNumber ] ]
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (keyword_pattern
+      (keyword)
+      (parameter
+        (identifier)))
+    (method_body
+      (return
+        (keyword_message
+          (identifier)
+          (keyword_argument
+            (keyword)
+            (block
+              (block_parameter
+                (identifier))
+              (keyword_message
+                (dynamic_array
+                  (parenthesized_expression
+                    (binary_message
+                      (number)
+                      (binary_operator)
+                      (string)))
+                  (parenthesized_expression
+                    (binary_message
+                      (number)
+                      (binary_operator)
+                      (string)))
+                  (parenthesized_expression
+                    (binary_message
+                      (number)
+                      (binary_operator)
+                      (string))))
+                (keyword_argument
+                  (keyword)
+                  (block
+                    (block_parameter
+                      (identifier))
+                    (keyword_message
+                      (binary_message
+                        (binary_message
+                          (identifier)
+                          (binary_operator)
+                          (unary_message
+                            (identifier)
+                            (unary_selector)))
+                        (binary_operator)
+                        (number))
+                      (keyword_argument
+                        (keyword)
+                        (block
+                          (keyword_message
+                            (identifier)
+                            (keyword_argument
+                              (keyword)
+                              (unary_message
+                                (identifier)
+                                (unary_selector))))))))))
+              (keyword_message
+                (unary_message
+                  (identifier)
+                  (unary_selector))
+                (keyword_argument
+                  (keyword)
+                  (block
+                    (keyword_message
+                      (identifier)
+                      (keyword_argument
+                        (keyword)
+                        (identifier)))))))))))))
+
+================================================================================
+Block with temporaries and an early return
+================================================================================
+
+Foo >> find: x [
+	items do: [ :each | | found | found := each = x. found ifTrue: [ ^ each ] ].
+	^ nil
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (keyword_pattern
+      (keyword)
+      (parameter
+        (identifier)))
+    (method_body
+      (keyword_message
+        (identifier)
+        (keyword_argument
+          (keyword)
+          (block
+            (block_parameter
+              (identifier))
+            (temporaries
+              (temporary
+                (identifier)))
+            (assignment
+              (identifier)
+              (binary_message
+                (identifier)
+                (binary_operator)
+                (identifier)))
+            (keyword_message
+              (identifier)
+              (keyword_argument
+                (keyword)
+                (block
+                  (return
+                    (identifier))))))))
+      (return
+        (nil)))))
+
+================================================================================
+Empty block and extra periods
+================================================================================
+
+Foo >> bar [
+	[] value.
+	[ :x | ] value: 1..
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (unary_pattern
+      (unary_selector))
+    (method_body
+      (unary_message
+        (block)
+        (unary_selector))
+      (keyword_message
+        (block
+          (block_parameter
+            (identifier)))
+        (keyword_argument
+          (keyword)
+          (number))))))

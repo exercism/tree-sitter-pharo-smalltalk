@@ -1,0 +1,126 @@
+================================================================================
+Numbers
+================================================================================
+
+Foo >> bar [
+	^ { 42. -7. 3.14. 1e10. 2r1010. 16rFF. 1.5s2. 100 factorial }
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (unary_pattern
+      (unary_selector))
+    (method_body
+      (return
+        (dynamic_array
+          (number)
+          (number)
+          (number)
+          (number)
+          (number)
+          (number)
+          (number)
+          (unary_message
+            (number)
+            (unary_selector)))))))
+
+================================================================================
+Strings, characters and symbols
+================================================================================
+
+Foo >> bar [
+	^ { 'it''s'. $a. $'. $ . #foo. #at:put:. #+. #'hello world' }
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (unary_pattern
+      (unary_selector))
+    (method_body
+      (return
+        (dynamic_array
+          (string)
+          (character)
+          (character)
+          (character)
+          (symbol)
+          (symbol)
+          (symbol)
+          (symbol))))))
+
+================================================================================
+Literal arrays
+================================================================================
+
+Foo >> bar [
+	digits := #(
+		' _ | ||_|'
+		'     |  |').
+	^ #(1 $a foo at:put: #bar (nested 2) - true nil #(3)) , #[1 2 255]
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (unary_pattern
+      (unary_selector))
+    (method_body
+      (assignment
+        (identifier)
+        (literal_array
+          (string)
+          (string)))
+      (return
+        (binary_message
+          (literal_array
+            (number)
+            (character)
+            (symbol)
+            (symbol)
+            (symbol)
+            (literal_array
+              (symbol)
+              (number))
+            (symbol)
+            (true)
+            (nil)
+            (literal_array
+              (number)))
+          (binary_operator)
+          (byte_array
+            (number)
+            (number)
+            (number)))))))
+
+================================================================================
+Pseudo variables
+================================================================================
+
+Foo >> bar [
+	^ { self. super. thisContext. true. false. nil }
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (unary_pattern
+      (unary_selector))
+    (method_body
+      (return
+        (dynamic_array
+          (self)
+          (super)
+          (this_context)
+          (true)
+          (false)
+          (nil))))))

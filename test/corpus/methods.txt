@@ -1,0 +1,203 @@
+================================================================================
+Unary method with a category
+================================================================================
+
+{ #category : #accessing }
+WordSearchResult >> end [
+
+	^ currentWordResult last
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (ston_map
+      (ston_pair
+        (symbol)
+        (symbol)))
+    (identifier)
+    (unary_pattern
+      (unary_selector))
+    (method_body
+      (return
+        (unary_message
+          (identifier)
+          (unary_selector))))))
+
+================================================================================
+Keyword method on the class side
+================================================================================
+
+{ #category : #'instance creation' }
+Die class >> withFaces: anInteger [
+	^ self new faces: anInteger ; yourself
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (ston_map
+      (ston_pair
+        (symbol)
+        (symbol)))
+    (identifier)
+    (keyword_pattern
+      (keyword)
+      (parameter
+        (identifier)))
+    (method_body
+      (return
+        (cascade
+          (keyword_message
+            (unary_message
+              (self)
+              (unary_selector))
+            (keyword_argument
+              (keyword)
+              (identifier)))
+          (cascaded_message
+            (unary_selector)))))))
+
+================================================================================
+Binary method
+================================================================================
+
+{ #category : #comparing }
+Clock >> = anObject [
+	^ self class = anObject class and: [ minutes = anObject minutes ]
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (ston_map
+      (ston_pair
+        (symbol)
+        (symbol)))
+    (identifier)
+    (binary_pattern
+      (binary_operator)
+      (parameter
+        (identifier)))
+    (method_body
+      (return
+        (keyword_message
+          (binary_message
+            (unary_message
+              (self)
+              (unary_selector))
+            (binary_operator)
+            (unary_message
+              (identifier)
+              (unary_selector)))
+          (keyword_argument
+            (keyword)
+            (block
+              (binary_message
+                (identifier)
+                (binary_operator)
+                (unary_message
+                  (identifier)
+                  (unary_selector))))))))))
+
+================================================================================
+Method category with a hyphen
+================================================================================
+
+{ #category : #convert-to-roman }
+RomanNumerals >> romanNumber: number [
+	^ number printStringRoman
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (ston_map
+      (ston_pair
+        (symbol)
+        (symbol)))
+    (identifier)
+    (keyword_pattern
+      (keyword)
+      (parameter
+        (identifier)))
+    (method_body
+      (return
+        (unary_message
+          (identifier)
+          (unary_selector))))))
+
+================================================================================
+Method without a category
+================================================================================
+
+OcrNumbers class >> from: s [^self new]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (keyword_pattern
+      (keyword)
+      (parameter
+        (identifier)))
+    (method_body
+      (return
+        (unary_message
+          (self)
+          (unary_selector))))))
+
+================================================================================
+Pragmas and temporaries
+================================================================================
+
+Foo >> bar: x baz: y [
+	<script>
+	<primitive: 60 error: #code>
+	| a b |
+	a := x.
+	b := y.
+	^ a + b
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (keyword_pattern
+      (keyword)
+      (parameter
+        (identifier))
+      (keyword)
+      (parameter
+        (identifier)))
+    (method_body
+      (pragma
+        (unary_selector))
+      (pragma
+        (keyword)
+        (number)
+        (keyword)
+        (symbol))
+      (temporaries
+        (temporary
+          (identifier))
+        (temporary
+          (identifier)))
+      (assignment
+        (identifier)
+        (identifier))
+      (assignment
+        (identifier)
+        (identifier))
+      (return
+        (binary_message
+          (identifier)
+          (binary_operator)
+          (identifier))))))

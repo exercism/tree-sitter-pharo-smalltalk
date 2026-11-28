@@ -1,0 +1,114 @@
+================================================================================
+Class definition with a class comment
+================================================================================
+
+"
+I iterate through a list of associations to check the factor and obtain the correct rain noise.
+"
+Class {
+	#name : #Raindrops,
+	#superclass : #Object,
+	#category : #'Exercise@Raindrops'
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (class_definition
+    (ston_map
+      (ston_pair
+        (symbol)
+        (symbol))
+      (ston_pair
+        (symbol)
+        (symbol))
+      (ston_pair
+        (symbol)
+        (symbol)))))
+
+================================================================================
+Class definition with instance variables
+================================================================================
+
+Class {
+	#name : 'WordSearchResult',
+	#superclass : 'Object',
+	#instVars : [
+		'wordDict',
+		'currentWordResult'
+	],
+	#category : 'Exercise@WordSearch',
+	#package : 'Exercise@WordSearch'
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_definition
+    (ston_map
+      (ston_pair
+        (symbol)
+        (string))
+      (ston_pair
+        (symbol)
+        (string))
+      (ston_pair
+        (symbol)
+        (ston_list
+          (string)
+          (string)))
+      (ston_pair
+        (symbol)
+        (string))
+      (ston_pair
+        (symbol)
+        (string)))))
+
+================================================================================
+Class definition without spaces before colons
+================================================================================
+
+Class {#name: #OcrNumbers, #superclass: #Object,
+       #classVars: ['digits']}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_definition
+    (ston_map
+      (ston_pair
+        (symbol)
+        (symbol))
+      (ston_pair
+        (symbol)
+        (symbol))
+      (ston_pair
+        (symbol)
+        (ston_list
+          (string))))))
+
+================================================================================
+Extension and trait definitions
+================================================================================
+
+Extension { #name : #Integer }
+
+Trait { #name : #TComparable, #category : #'Exercise-Traits' }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_definition
+    (ston_map
+      (ston_pair
+        (symbol)
+        (symbol))))
+  (class_definition
+    (ston_map
+      (ston_pair
+        (symbol)
+        (symbol))
+      (ston_pair
+        (symbol)
+        (symbol)))))

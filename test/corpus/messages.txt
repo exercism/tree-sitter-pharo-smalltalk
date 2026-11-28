@@ -1,0 +1,148 @@
+================================================================================
+Message precedence
+================================================================================
+
+Foo >> bar [
+	^ a at: b + 1 size put: c - d negated
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (unary_pattern
+      (unary_selector))
+    (method_body
+      (return
+        (keyword_message
+          (identifier)
+          (keyword_argument
+            (keyword)
+            (binary_message
+              (identifier)
+              (binary_operator)
+              (unary_message
+                (number)
+                (unary_selector))))
+          (keyword_argument
+            (keyword)
+            (binary_message
+              (identifier)
+              (binary_operator)
+              (unary_message
+                (identifier)
+                (unary_selector)))))))))
+
+================================================================================
+Cascades
+================================================================================
+
+Foo >> bar [
+	^ ForthWord new name: #+; definition: [ stack push: self performAddition ]; yourself
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (unary_pattern
+      (unary_selector))
+    (method_body
+      (return
+        (cascade
+          (keyword_message
+            (unary_message
+              (identifier)
+              (unary_selector))
+            (keyword_argument
+              (keyword)
+              (symbol)))
+          (cascaded_message
+            (keyword_argument
+              (keyword)
+              (block
+                (keyword_message
+                  (identifier)
+                  (keyword_argument
+                    (keyword)
+                    (unary_message
+                      (self)
+                      (unary_selector)))))))
+          (cascaded_message
+            (unary_selector)))))))
+
+================================================================================
+Assignment without spaces
+================================================================================
+
+Foo >> bar [
+	x:=y:=3.
+	^x
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (unary_pattern
+      (unary_selector))
+    (method_body
+      (assignment
+        (identifier)
+        (assignment
+          (identifier)
+          (number)))
+      (return
+        (identifier)))))
+
+================================================================================
+Binary operators and negative numbers
+================================================================================
+
+Foo >> bar [
+	^ (aNumber \\ 3 = 0) | (x >= -1) & (y ~= z) , 'a' -> b @ 2
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (method_definition
+    (identifier)
+    (unary_pattern
+      (unary_selector))
+    (method_body
+      (return
+        (binary_message
+          (binary_message
+            (binary_message
+              (binary_message
+                (binary_message
+                  (parenthesized_expression
+                    (binary_message
+                      (binary_message
+                        (identifier)
+                        (binary_operator)
+                        (number))
+                      (binary_operator)
+                      (number)))
+                  (binary_operator)
+                  (parenthesized_expression
+                    (binary_message
+                      (identifier)
+                      (binary_operator)
+                      (number))))
+                (binary_operator)
+                (parenthesized_expression
+                  (binary_message
+                    (identifier)
+                    (binary_operator)
+                    (identifier))))
+              (binary_operator)
+              (string))
+            (binary_operator)
+            (identifier))
+          (binary_operator)
+          (number))))))
